@@ -1,0 +1,46 @@
+Starting ETL pipeline run...
+
+=== EXTRACT ===
+Fetching weather data from Open-Meteo API...
+Successfully extracted data for 3 cities:
+  - Mumbai: 24 hourly records
+  - Delhi: 24 hourly records
+  - London: 24 hourly records
+
+=== TRANSFORM ===
+Transforming raw data...
+Transformed 45 records
+
+Sample transformed data:
+    city               recorded_at  ...  wind_speed  quality_flag
+0  Delhi 2026-03-18 00:00:00+00:00  ...         3.0            ok
+1  Delhi 2026-03-18 01:00:00+00:00  ...         2.6            ok
+2  Delhi 2026-03-18 02:00:00+00:00  ...         2.5            ok
+3  Delhi 2026-03-18 03:00:00+00:00  ...         3.3            ok
+4  Delhi 2026-03-18 04:00:00+00:00  ...         1.8            ok
+
+[5 rows x 6 columns]
+
+Quality flag distribution:
+  - ok: 44
+  - outlier: 1
+
+=== LOAD ===
+Loading data into database...
+Load completed:
+  - Rows extracted: 3
+  - Rows loaded: 0
+  - Rows failed: 45
+
+Errors encountered:
+  - Failed to bulk upsert weather records: Failed to bulk upsert weather records: 'Insert' object has no attribute 'on_conflict_do_update'
+
+=== SUMMARY ===
+Pipeline completed in 2.42 seconds
+Status: PARTIAL SUCCESS
+Data summary:
+  - Delhi: 15 records
+  - London: 15 records
+  - Mumbai: 15 records
+
+Pipeline run completed.

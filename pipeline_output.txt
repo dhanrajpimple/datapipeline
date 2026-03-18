@@ -1,0 +1,28 @@
+Starting ETL pipeline run...
+
+=== EXTRACT ===
+Fetching weather data from Open-Meteo API...
+Successfully extracted data for 3 cities:
+  - Mumbai: 24 hourly records
+  - Delhi: 24 hourly records
+  - London: 24 hourly records
+
+=== TRANSFORM ===
+Transforming raw data...
+Warning: Failed to transform Mumbai: Error transforming data for Mumbai: NDFrame.fillna() got an unexpected keyword argument 'method'
+Warning: Failed to transform Delhi: Error transforming data for Delhi: NDFrame.fillna() got an unexpected keyword argument 'method'
+Warning: Failed to transform London: Error transforming data for London: NDFrame.fillna() got an unexpected keyword argument 'method'
+Warning: No transformed data to load
+
+=== LOAD ===
+Loading data into database...
+Load completed:
+  - Rows extracted: 3
+  - Rows loaded: 0
+  - Rows failed: 0
+
+=== SUMMARY ===
+Pipeline completed in 2.41 seconds
+Status: SUCCESS
+
+Pipeline run completed.

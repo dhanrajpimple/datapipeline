@@ -1,0 +1,36 @@
+FROM python:3.11-slim
+
+# Set working directory
+WORKDIR /app
+
+# Install system dependencies
+RUN apt-get update && apt-get install -y \
+    gcc \
+    postgresql-client \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Copy requirements and install Python dependencies
+COPY pyproject.toml ./
+RUN pip install --no-cache-dir -e .
+
+# Copy application code
+COPY pipeline/ ./pipeline/
+COPY api/ ./api/
+COPY alembic/ ./alembic/
+COPY .env.example .env
+
+# Create logs directory
+RUN mkdir -p logs
+
+# Create non-root user
+RUN useradd --create-home --shell /bin/bash pipeline \
+    && chown -R pipeline:pipeline /app
+USER pipeline
+
+# Health check
+HEALTHCHECK --interval=30s --timeout=30s --start-period=5s --retries=3 \
+    CMD python -c "import pipeline.scheduler; print('Scheduler healthy')" || exit 1
+
+# Run the pipeline scheduler
+CMD ["python", "-m", "pipeline.scheduler"]
